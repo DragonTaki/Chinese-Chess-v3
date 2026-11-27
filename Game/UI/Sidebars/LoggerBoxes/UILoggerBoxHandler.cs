@@ -3,9 +3,11 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2025/10/22
-// Update Date: 2026/10/13
+// Update Date: 2026/11/27
 // Version: v1.2
 /* ----- ----- ----- ----- */
+
+using System.Collections.Generic;
 
 using Chinese_Chess_v3.Game.Application.GameLog;
 
@@ -22,5 +24,7 @@ namespace Chinese_Chess_v3.Game.UI.Sidebars.LoggerBoxes
         public UILoggerBoxHandler() { }
 
         public void AddRemoteMove(int ply, string message) => Element.AddRemoteMove(ply, message);
+
+        public void AddRemoteMove(int ply, IReadOnlyList<string> messages) => Element.AddRemoteMove(ply, messages);
     }
 }

@@ -3,11 +3,12 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/05
-// Update Date: 2026/10/13
+// Update Date: 2026/11/27
 // Version: v1.3
 /* ----- ----- ----- ----- */
 
 using System;
+using System.Collections.Generic;
 
 using Chinese_Chess_v3.Game.Application.Texts;
 using Chinese_Chess_v3.Game.Core;
@@ -38,6 +39,16 @@ namespace Chinese_Chess_v3.Game.Application.GameLog
                 history.AddRemoteMove(ply, line);
             else
                 Write(line);
+        }
+
+        /// <summary>Inserts the ordered lines for a server-numbered move together.</summary>
+        public void WriteRemoteMove(int ply, IReadOnlyList<string> lines)
+        {
+            if (_log is IRemoteHistoryLog history)
+                history.AddRemoteMove(ply, lines);
+            else
+                foreach (string line in lines)
+                    Write(line);
         }
 
         /// <summary>Subscribes to <paramref name="game"/>'s log entries; nothing is written until <see cref="SetLog"/>.</summary>

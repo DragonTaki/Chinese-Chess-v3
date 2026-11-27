@@ -1,5 +1,5 @@
 // SessionChecks.cs
-// Update Date: 2026/10/14
+// Update Date: 2026/11/27
 // Version: v1.6
 // Headless checks of the client's online flow (Game/Application/Online: OnlineSession and the
 // login / online menu / lobby / room presenters) against the running server, without a window:
@@ -20,6 +20,7 @@ using Chinese_Chess_v3.Game.Application.GameScreen;
 using Chinese_Chess_v3.Game.Application.InfoBoards;
 using Chinese_Chess_v3.Game.Application.Session;
 using Chinese_Chess_v3.Game.Configs;
+using Chinese_Chess_v3.Game.Core.Pgn;
 using Chinese_Chess_v3.Game.Core.Players;
 using Chinese_Chess_v3.Game.Application.Services;
 using Chinese_Chess_v3.Game.Application.Texts;
@@ -294,9 +295,8 @@ internal static class SessionChecks
             && a3.Bridge.History.Moves.Keys.SequenceEqual(new[] { 1, 2, 3, 4 })
             && resumed.Moves.Select(move => move.Notation).SequenceEqual(a3.Bridge.History.Moves.Values.Take(3).Select(move => move.Notation))
             && a3.Log.RemoteMoves.Keys.SequenceEqual(new[] { 1, 2, 3, 4 })
-            && a3.Log.RemoteMoves.Values.SequenceEqual(a3.Log.Lines.Where(line => a3.Log.RemoteMoves.Values.Contains(line))), "");
-
-        CheckHistoryBatches(check);
+            && a3.Log.RemoteMoves.Values.SelectMany(lines => lines)
+                .SequenceEqual(a3.Log.Lines.Where(line => a3.Log.RemoteMoves.Values.Any(lines => lines.Contains(line)))), "");
 
         // Logout during the game: resigns it, token revoked, remembered login forgotten.
         storeB.TryRead(OnlineSession.LoginTokenKey, out string tokenBLast);
@@ -374,12 +374,16 @@ internal static class SessionChecks
         Pump(() => !a3.Network.IsConnected, 4000);
     }
 
-    private static void CheckHistoryBatches(Action<string, bool, string> check)
+    internal static void CheckHistoryBatches(Action<string, bool, string> check)
     {
+        Lang.Load(LangFolder);
         var queue = new MainThreadQueue();
         var history = new RemoteHistory(queue);
         var log = new RecordingLog();
-        history.MoveAdded += (ply, line) => { if (line != null) log.AddRemoteMove(ply, line); };
+        var composer = new GameLogComposer(new GameManager());
+        composer.SetLog(log);
+        history.MoveAdded += composer.WriteRemoteMove;
+        history.MoveRebuilt += composer.WriteRemoteMove;
         var moves = Enumerable.Range(1, 24).Select(ply => new MoveEntryDto
         {
             From = new[] { 0, 6 }, To = new[] { 0, 5 }, Notation = "server move " + ply, Ms = ply * 10,
@@ -401,7 +405,7 @@ internal static class SessionChecks
             && history.Moves.Keys.SequenceEqual(Enumerable.Range(1, 25))
             && history.Moves[25].Notation == "server live" && history.Moves[1].Ms == 10
             && log.RemoteMoves.Keys.SequenceEqual(Enumerable.Range(1, 25))
-            && log.Lines.SequenceEqual(log.RemoteMoves.Values), "");
+            && log.Lines.SequenceEqual(log.RemoteMoves.Values.SelectMany(lines => lines)), "");
         history.Apply(new GameUpdateDto
         {
             Ply = 25, Record = new MoveRecordDto { Notation = "duplicate" },
@@ -411,12 +415,67 @@ internal static class SessionChecks
         check("remote history ignores duplicate ply and retains local notation when omitted",
             history.Moves.Count == 26 && history.Moves[25].Notation == "server live"
             && history.Moves[26].Notation == "local fallback", "");
-        history.Start(start);
+        log.Reset();
+        var opening = new[] { "h2e2", "h7e7", "e2e6", "d9e8", "h0g2", "h9g7", "b2e2", "b9c7", "e6e4" }
+            .Select((iccs, index) =>
+            {
+                var move = IccsMove.Parse(iccs);
+                return new MoveEntryDto
+                {
+                    From = new[] { move.FromX, move.FromY },
+                    To = new[] { move.ToX, move.ToY },
+                    Notation = index == 2 ? null : "server opening " + (index + 1),
+                };
+            }).ToList();
+        var traditional = start with { Kind = RoomNames.KindTraditional, Ply = opening.Count, Moves = opening };
+        history.Start(traditional);
         queue.Drain();
+        check("traditional resume uses server notation and reconstructs a checking move without notation",
+            log.RemoteMoves[1][0] == GameTexts.RemoteMoveLine(1, "server opening 1")
+            && log.RemoteMoves[3][0] == GameTexts.RemoteMoveLine(3, "炮五進四")
+            && log.RemoteMoves[3].Skip(1).FirstOrDefault()?.Contains("將軍") == true, "");
+
+        history.Apply(new GameUpdateDto { Ply = 10 },
+            new MoveRecord(null, 0, 0, 0, 0, null, notation: "live after opening"));
+        queue.Drain();
+        check("rebuilt tactical lines stay with their ply before a later live move",
+            log.RemoteMoves.Keys.SequenceEqual(Enumerable.Range(1, 10))
+            && log.Lines.SequenceEqual(log.RemoteMoves.Values.SelectMany(lines => lines)), "");
+
+        log.Reset();
+        history.Start(traditional);
+        queue.Drain();
+        var shadowField = typeof(RemoteHistory).GetField("_shadow",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        bool hadShadow = shadowField?.GetValue(history) is GameManager;
+        int lineCount = log.Lines.Count;
         history.Cancel();
         queue.Drain();
-        check("cancelled resume batch leaves the displayed prefix unchanged",
-            !history.IsSynchronizing && history.Moves.Count == 8, "");
+        check("cancelled resume releases the shadow and leaves the displayed prefix unchanged",
+            hadShadow && shadowField.GetValue(history) == null && !history.IsSynchronizing
+            && history.Moves.Count == 8 && log.Lines.Count == lineCount, "");
+
+        log.Reset();
+        var inconsistent = opening.Take(3)
+            .Concat(new[] { moves[3], opening[3] with { Notation = null }, opening[4] }).ToList();
+        history.Start(traditional with { Ply = inconsistent.Count, Moves = inconsistent });
+        queue.Drain();
+        check("an illegal move leaves earlier tactics and disables replay for the remaining plies",
+            log.RemoteMoves[3].Count > 1
+            && log.RemoteMoves[4].SequenceEqual(new[] { GameTexts.RemoteMoveLine(4, moves[3].Notation) })
+            && !log.RemoteMoves.ContainsKey(5)
+            && log.RemoteMoves[6].SequenceEqual(new[] { GameTexts.RemoteMoveLine(6, opening[4].Notation) })
+            && !history.IsSynchronizing, "");
+
+        log.Reset();
+        history.Start(traditional with { Kind = nameof(GameKind.OpenHalf) });
+        queue.Drain();
+        queue.Drain();
+        check("non-traditional resume keeps only the supplied notation",
+            !log.RemoteMoves.ContainsKey(3) && log.RemoteMoves.Count == opening.Count - 1
+            && log.Lines.SequenceEqual(opening.Select((move, index) => (move, index))
+                .Where(entry => entry.move.Notation != null)
+                .Select(entry => GameTexts.RemoteMoveLine(entry.index + 1, entry.move.Notation))), "");
         history.Start(start);
         history.Start(new StartGameDto());
         queue.Drain();
@@ -565,14 +624,16 @@ internal static class SessionChecks
     {
         public readonly List<string> Lines = new();
         public void AddMessage(string message) => Lines.Add(message);
-        public readonly SortedDictionary<int, string> RemoteMoves = new();
-        public void AddRemoteMove(int ply, string message)
+        public readonly SortedDictionary<int, IReadOnlyList<string>> RemoteMoves = new();
+        public void AddRemoteMove(int ply, string message) => AddRemoteMove(ply, new[] { message });
+
+        public void AddRemoteMove(int ply, IReadOnlyList<string> messages)
         {
-            if (!RemoteMoves.TryAdd(ply, message))
+            if (messages.Count == 0 || !RemoteMoves.TryAdd(ply, messages))
                 return;
-            string next = RemoteMoves.FirstOrDefault(entry => entry.Key > ply).Value;
-            int index = next == null ? Lines.Count : Lines.IndexOf(next);
-            Lines.Insert(index, message);
+            var next = RemoteMoves.FirstOrDefault(entry => entry.Key > ply).Value;
+            int index = next == null ? Lines.Count : Lines.IndexOf(next[0]);
+            Lines.InsertRange(index, messages);
         }
         public void Reset()
         {

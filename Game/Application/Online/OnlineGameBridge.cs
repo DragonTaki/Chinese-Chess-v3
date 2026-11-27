@@ -3,7 +3,7 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/13
-// Update Date: 2026/10/13
+// Update Date: 2026/11/27
 // Version: v1.1
 /* ----- ----- ----- ----- */
 
@@ -36,6 +36,7 @@ namespace Chinese_Chess_v3.Game.Application.Online
             _info = info ?? throw new ArgumentNullException(nameof(info));
             History = new RemoteHistory(queue);
             History.MoveAdded += _log.WriteRemoteMove;
+            History.MoveRebuilt += _log.WriteRemoteMove;
             _session.GameReset += CancelHistory;
             _online.StateChanged += CancelWhenInactive;
             _online.GameStarted += Start;
@@ -135,6 +136,7 @@ namespace Chinese_Chess_v3.Game.Application.Online
         {
             History.Cancel();
             History.MoveAdded -= _log.WriteRemoteMove;
+            History.MoveRebuilt -= _log.WriteRemoteMove;
             _session.GameReset -= CancelHistory;
             _online.StateChanged -= CancelWhenInactive;
             _online.GameStarted -= Start;

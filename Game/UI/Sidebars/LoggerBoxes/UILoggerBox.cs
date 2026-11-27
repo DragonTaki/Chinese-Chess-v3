@@ -3,7 +3,7 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2025/05/06
-// Update Date: 2026/10/13
+// Update Date: 2026/11/27
 // Version: v2.6
 /* ----- ----- ----- ----- */
 
@@ -25,31 +25,43 @@ namespace Chinese_Chess_v3.Game.UI.Sidebars.LoggerBoxes
         private readonly SortedList<int, UILabel> _remoteMoves = new();
 
         /// <summary>Inserts a move before any later server ply without rebuilding existing log labels.</summary>
-        public void AddRemoteMove(int ply, string message)
+        public void AddRemoteMove(int ply, string message) => AddRemoteMove(ply, new[] { message });
+
+        public void AddRemoteMove(int ply, IReadOnlyList<string> messages)
         {
-            if (_remoteMoves.ContainsKey(ply))
+            if (messages.Count == 0 || _remoteMoves.ContainsKey(ply))
                 return;
-            AppendLine(message);
-            var label = (UILabel)ScrollContainer.Children[ScrollContainer.Children.Count - 1];
+            var children = ScrollContainer.Children;
+            int first = children.Count;
+            foreach (string message in messages)
+                AppendLine(message);
+            var label = (UILabel)children[first];
             _remoteMoves.Add(ply, label);
             int index = _remoteMoves.IndexOfKey(ply);
             if (index + 1 < _remoteMoves.Count)
             {
                 var next = _remoteMoves.Values[index + 1];
-                int childIndex = ScrollContainer.Children.IndexOf(next);
+                int childIndex = children.IndexOf(next);
                 float y = next.Layout.Y;
-                float offset = label.Layout.Height + ParagraphSpacing;
-                ScrollContainer.Children.Remove(label);
-                for (int i = childIndex; i < ScrollContainer.Children.Count; i++)
+                var last = children[children.Count - 1];
+                float offset = last.Layout.Y + last.Layout.Height - label.Layout.Y + ParagraphSpacing;
+                var inserted = children.GetRange(first, children.Count - first);
+                children.RemoveRange(first, inserted.Count);
+                for (int i = childIndex; i < children.Count; i++)
                 {
-                    var child = ScrollContainer.Children[i];
+                    var child = children[i];
                     child.Layout = new Engine.Geometry.LayoutF(child.Layout.X, child.Layout.Y + offset,
                         child.Layout.Width, child.Layout.Height);
                     child.LocalPosition.Current.Y = child.Layout.Y;
                 }
-                label.Layout = new Engine.Geometry.LayoutF(label.Layout.X, y, label.Layout.Width, label.Layout.Height);
-                label.LocalPosition.Current.Y = y;
-                ScrollContainer.Children.Insert(childIndex, label);
+                float shift = y - label.Layout.Y;
+                foreach (var child in inserted)
+                {
+                    child.Layout = new Engine.Geometry.LayoutF(child.Layout.X, child.Layout.Y + shift,
+                        child.Layout.Width, child.Layout.Height);
+                    child.LocalPosition.Current.Y = child.Layout.Y;
+                }
+                children.InsertRange(childIndex, inserted);
                 ScrollContainer.NotifyChildOrderChanged();
                 ScrollContainer.RefreshContentSize(forceAlignment: true);
             }

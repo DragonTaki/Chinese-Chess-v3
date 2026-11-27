@@ -3,9 +3,11 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/09/30
-// Update Date: 2026/10/13
+// Update Date: 2026/11/27
 // Version: v1.2
 /* ----- ----- ----- ----- */
+
+using System.Collections.Generic;
 
 namespace Chinese_Chess_v3.Game.Application.GameLog
 {
@@ -23,5 +25,6 @@ namespace Chinese_Chess_v3.Game.Application.GameLog
     public interface IRemoteHistoryLog : IGameLog
     {
         void AddRemoteMove(int ply, string message);
+        void AddRemoteMove(int ply, IReadOnlyList<string> messages);
     }
 }
