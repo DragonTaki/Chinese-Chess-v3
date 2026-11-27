@@ -1,0 +1,310 @@
+{
+  "id": "general-advisor-elephant",
+  "sections": [
+    {
+      "id": "general",
+      "headingKey": "tutorial.general-advisor-elephant.general.heading",
+      "textKey": "tutorial.general-advisor-elephant.general.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 6,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "general",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 9
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 3,
+                "y": 7
+              },
+              {
+                "x": 5,
+                "y": 7
+              },
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 9
+              }
+            ],
+            "legalTargets": [
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 9
+              },
+              {
+                "x": 4,
+                "y": 8
+              }
+            ],
+            "captionKey": "tutorial.general-advisor-elephant.general.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "general",
+            "to": {
+              "x": 4,
+              "y": 8
+            },
+            "from": {
+              "x": 4,
+              "y": 9
+            },
+            "captionKey": "tutorial.general-advisor-elephant.general.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.general-advisor-elephant.general.caption"
+      }
+    },
+    {
+      "id": "facing",
+      "headingKey": "tutorial.general-advisor-elephant.facing.heading",
+      "textKey": "tutorial.general-advisor-elephant.facing.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 3,
+          "y0": 0,
+          "x1": 5,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "red-general",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "black-general",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "blocker",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 9
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.general-advisor-elephant.facing.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.general-advisor-elephant.facing.caption"
+      }
+    },
+    {
+      "id": "advisor",
+      "headingKey": "tutorial.general-advisor-elephant.advisor.heading",
+      "textKey": "tutorial.general-advisor-elephant.advisor.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 6,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "demo",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 9
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "demo",
+            "to": {
+              "x": 4,
+              "y": 8
+            },
+            "from": {
+              "x": 3,
+              "y": 9
+            },
+            "captionKey": "tutorial.general-advisor-elephant.advisor.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.general-advisor-elephant.advisor.caption"
+      }
+    },
+    {
+      "id": "elephant",
+      "headingKey": "tutorial.general-advisor-elephant.elephant.heading",
+      "textKey": "tutorial.general-advisor-elephant.elephant.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 6,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "elephant",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 9
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 3,
+                "y": 8
+              }
+            ],
+            "legalTargets": [
+              {
+                "x": 4,
+                "y": 7
+              }
+            ],
+            "captionKey": "tutorial.general-advisor-elephant.elephant.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "elephant",
+            "to": {
+              "x": 4,
+              "y": 7
+            },
+            "from": {
+              "x": 2,
+              "y": 9
+            },
+            "captionKey": "tutorial.general-advisor-elephant.elephant.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.general-advisor-elephant.elephant.caption"
+      }
+    },
+    {
+      "id": "blocked-eye",
+      "headingKey": "tutorial.general-advisor-elephant.blocked-eye.heading",
+      "textKey": "tutorial.general-advisor-elephant.blocked-eye.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 6,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "elephant",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "blocker",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 8
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 7
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.general-advisor-elephant.blocked-eye.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.general-advisor-elephant.blocked-eye.caption"
+      }
+    }
+  ]
+}

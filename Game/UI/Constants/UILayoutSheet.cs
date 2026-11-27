@@ -4,7 +4,7 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/09/30
 // Update Date: 2026/10/14
-// Version: v2.4
+// Version: v2.5
 /* ----- ----- ----- ----- */
 
 using System;
@@ -37,7 +37,7 @@ namespace Chinese_Chess_v3.Game.UI.Constants
     /// window's aspect ratio differs, so the full-height/full-width rules stretch.
     /// </para>
     /// </summary>
-    public static class UILayoutSheet
+    public static partial class UILayoutSheet
     {
         /// <summary>
         /// Rules every menu (main menu, submenus, game menu) shares - the base "classes" the

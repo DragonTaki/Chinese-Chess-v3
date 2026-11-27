@@ -4,7 +4,7 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/14
 // Update Date: 2026/10/14
-// Version: v1.1
+// Version: v1.2
 /* ----- ----- ----- ----- */
 
 using System;
@@ -16,9 +16,11 @@ using Engine.Localization;
 
 namespace Chinese_Chess_v3.Game.Application.MainMenu
 {
-    /// <summary>Selects the help tab; content entries have no action yet.</summary>
+    /// <summary>Selects the help tab and opens its lesson content.</summary>
     public sealed class HelpMenuPresenter
     {
+        public event Action<HelpMenuId> ContentRequested;
+
         public HelpMenuTab Tab { get; private set; } = HelpMenuTab.Lessons;
         public event Action Changed;
 
@@ -28,7 +30,7 @@ namespace Chinese_Chess_v3.Game.Application.MainMenu
             {
                 var entries = new List<MenuEntry<HelpMenuId>>();
                 foreach (var item in Tab == HelpMenuTab.Lessons ? HelpCatalog.Lessons : HelpCatalog.ModeIntroductions)
-                    entries.Add(new(item.Id, item.Label, () => { }));
+                    entries.Add(new(item.Id, item.Label, () => ContentRequested?.Invoke(item.Id)));
                 return new(Tab, Array.AsReadOnly(new[] { Lang.Get("help.lessons"), Lang.Get("help.modes") }), entries.AsReadOnly());
             }
         }

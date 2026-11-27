@@ -1,0 +1,271 @@
+{
+  "id": "dark-half",
+  "sections": [
+    {
+      "id": "dark",
+      "headingKey": "tutorial.dark-half.dark.heading",
+      "textKey": "tutorial.dark-half.dark.text",
+      "scene": {
+        "boardKind": "HalfCenter",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 5,
+          "y1": 3
+        },
+        "pieces": [
+          {
+            "id": "red",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "black",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "extra",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "faceUp": false
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Flip",
+            "pieceId": "red",
+            "captionKey": "tutorial.dark-half.dark.frame.1"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "black",
+            "captionKey": "tutorial.dark-half.dark.frame.2"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "red",
+            "to": {
+              "x": 2,
+              "y": 1
+            },
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "captureId": "black",
+            "captionKey": "tutorial.dark-half.dark.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.dark-half.dark.caption"
+      }
+    },
+    {
+      "id": "rank",
+      "headingKey": "tutorial.dark-half.rank.heading",
+      "textKey": "tutorial.dark-half.rank.text",
+      "scene": {
+        "boardKind": "HalfCenter",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 6,
+          "y1": 2
+        },
+        "pieces": [
+          {
+            "id": "cannon",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 1
+            },
+            "faceUp": true
+          },
+          {
+            "id": "screen",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "target",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 1
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "cannon",
+            "to": {
+              "x": 5,
+              "y": 1
+            },
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "captureId": "target",
+            "captionKey": "tutorial.dark-half.rank.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.dark-half.rank.caption"
+      }
+    },
+    {
+      "id": "open",
+      "headingKey": "tutorial.dark-half.open.heading",
+      "textKey": "tutorial.dark-half.open.text",
+      "scene": {
+        "boardKind": "HalfCenter",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 3,
+          "y1": 2
+        },
+        "pieces": [
+          {
+            "id": "red",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 1
+            },
+            "faceUp": true
+          },
+          {
+            "id": "black",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 1
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "red",
+            "to": {
+              "x": 2,
+              "y": 1
+            },
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "captureId": "black",
+            "captionKey": "tutorial.dark-half.open.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.dark-half.open.caption"
+      }
+    },
+    {
+      "id": "options",
+      "headingKey": "tutorial.dark-half.options.heading",
+      "textKey": "tutorial.dark-half.options.text",
+      "scene": {
+        "boardKind": "HalfCenter",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 5,
+          "y1": 3
+        },
+        "pieces": [
+          {
+            "id": "red",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "black",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "extra",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "faceUp": false
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Flip",
+            "pieceId": "red",
+            "captionKey": "tutorial.dark-half.options.frame.1"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "black",
+            "captionKey": "tutorial.dark-half.options.frame.2"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "red",
+            "to": {
+              "x": 2,
+              "y": 1
+            },
+            "from": {
+              "x": 1,
+              "y": 1
+            },
+            "captureId": "black",
+            "captionKey": "tutorial.dark-half.options.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.dark-half.options.caption"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <IsPackable>false</IsPackable>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <Compile Include="../Shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Game/Ai/ChineseChess.Ai.csproj" />
+    <ProjectReference Include="../../Engine/Engine.csproj" />
+    <ProjectReference Include="../../Engine/Engine.UI.csproj" />
+    <ProjectReference Include="../../Engine/Engine.Platform.Skia.csproj" />
+    <ProjectReference Include="../../Game/Core/ChineseChess.Core.csproj" />
+    <ProjectReference Include="../../Game/Application/ChineseChess.Application.csproj" />
+    <ProjectReference Include="../../Game/Core/RulesHost/ChineseChess.RulesHost.csproj" />
+    <ProjectReference Include="../../Game/UI/ChineseChess.UI.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Data/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

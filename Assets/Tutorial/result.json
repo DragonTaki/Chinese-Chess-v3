@@ -1,0 +1,252 @@
+{
+  "id": "result",
+  "sections": [
+    {
+      "id": "mate",
+      "headingKey": "tutorial.result.mate.heading",
+      "textKey": "tutorial.result.mate.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "p4-1",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 1
+            },
+            "faceUp": true
+          },
+          {
+            "id": "p8-2",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 2
+            },
+            "faceUp": true
+          },
+          {
+            "id": "p0-5",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 5
+            },
+            "faceUp": true
+          },
+          {
+            "id": "p2-7",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "p6-7",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "p5-9",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 9
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "p0-5",
+            "to": {
+              "x": 0,
+              "y": 1
+            },
+            "from": {
+              "x": 0,
+              "y": 5
+            },
+            "captionKey": "tutorial.result.mate.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "p4-1",
+            "to": {
+              "x": 4,
+              "y": 0
+            },
+            "from": {
+              "x": 4,
+              "y": 1
+            },
+            "captionKey": "tutorial.result.mate.frame.2"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "p8-2",
+            "to": {
+              "x": 8,
+              "y": 0
+            },
+            "from": {
+              "x": 8,
+              "y": 2
+            },
+            "captionKey": "tutorial.result.mate.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.result.mate.caption"
+      }
+    },
+    {
+      "id": "stalemate",
+      "headingKey": "tutorial.result.stalemate.heading",
+      "textKey": "tutorial.result.stalemate.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "black-general",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "rook-a",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 1
+            },
+            "faceUp": true
+          },
+          {
+            "id": "rook-b",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 5
+            },
+            "faceUp": true
+          },
+          {
+            "id": "red-general",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 9
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "rook-b",
+            "to": {
+              "x": 4,
+              "y": 5
+            },
+            "from": {
+              "x": 6,
+              "y": 5
+            },
+            "captionKey": "tutorial.result.stalemate.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.result.stalemate.caption"
+      }
+    },
+    {
+      "id": "draw",
+      "headingKey": "tutorial.result.draw.heading",
+      "textKey": "tutorial.result.draw.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "red-general",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "black-general",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 0
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 0
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.result.draw.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.result.draw.caption"
+      }
+    }
+  ]
+}

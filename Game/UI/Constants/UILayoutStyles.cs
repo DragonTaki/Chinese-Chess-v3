@@ -4,7 +4,7 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2025/05/13
 // Update Date: 2026/10/14
-// Version: v2.11
+// Version: v2.12
 /* ----- ----- ----- ----- */
 
 using System.Drawing;
@@ -30,6 +30,13 @@ namespace Chinese_Chess_v3.Game.UI.Constants
             Margin = MainMenu.Button.Border.Margin,
             CornerRadius = MainMenu.Button.Border.CornerRadius
         };
+
+        public static class Lessons
+        {
+            public static readonly IFont TitleFont = StyleHelper.GetFont("NotoSerif", UILayoutConstants.Lessons.TitleFontSize, FontStyleFlags.Bold);
+            public static readonly IButtonDrawStyle FrameButtonStyle = PaletteBox(SettingsMenu.ButtonFont,
+                UIPalette.LessonFrameFill, UIPalette.LessonFrameBorder, UIPalette.ButtonText);
+        }
 
         public static class Overlay
         {

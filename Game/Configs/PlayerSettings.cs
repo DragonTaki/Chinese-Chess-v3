@@ -3,8 +3,8 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/01
-// Update Date: 2026/10/12
-// Version: v2.1
+// Update Date: 2026/10/14
+// Version: v2.2
 /* ----- ----- ----- ----- */
 
 using System.Collections.Generic;
@@ -52,7 +52,10 @@ namespace Chinese_Chess_v3.Game.Configs
         /// <summary><c>[ai]</c>: the computer opponent.</summary>
         public AiSettings Ai { get; } = new();
 
+        /// <summary><c>[tutorial]</c>: the lesson page layout.</summary>
+        public LessonSettings Lessons { get; } = new();
+
         /// <summary>Every area, in file order.</summary>
-        public IReadOnlyList<ISettingsArea> Areas => new ISettingsArea[] { Names, Rules, FrameRate, Hints, Input, Debug, Folders, Ai };
+        public IReadOnlyList<ISettingsArea> Areas => new ISettingsArea[] { Names, Rules, FrameRate, Hints, Input, Debug, Folders, Ai, Lessons };
     }
 }

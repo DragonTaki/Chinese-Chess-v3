@@ -4,7 +4,7 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/05
 // Update Date: 2026/10/14
-// Version: v1.10
+// Version: v1.11
 /* ----- ----- ----- ----- */
 
 using System;
@@ -18,6 +18,7 @@ using Chinese_Chess_v3.Game.Application.GameLog;
 using Chinese_Chess_v3.Game.Application.GameScreen;
 using Chinese_Chess_v3.Game.Application.InfoBoards;
 using Chinese_Chess_v3.Game.Application.MainMenu;
+using Chinese_Chess_v3.Game.Application.Lessons;
 using Chinese_Chess_v3.Game.Application.Online;
 using Chinese_Chess_v3.Game.Application.Services;
 using Chinese_Chess_v3.Game.Application.Session;
@@ -26,6 +27,7 @@ using Chinese_Chess_v3.Game.Configs;
 using Chinese_Chess_v3.Game.Core;
 using Chinese_Chess_v3.Game.UI.Boards;
 using Chinese_Chess_v3.Game.UI.Dialogs;
+using Chinese_Chess_v3.Game.UI.Lessons;
 using Chinese_Chess_v3.Game.UI.Menus.EndgameMenu;
 using Chinese_Chess_v3.Game.UI.Menus.GameMenu;
 using Chinese_Chess_v3.Game.UI.Menus.KindMenu;
@@ -149,7 +151,13 @@ namespace Chinese_Chess_v3.Composition
             services.AddSingleton<GameScreenPresenter>();
             // The main menu's decisions; created with the main menu (its handler resolves it).
             services.AddSingleton<MainMenuPresenter>();
-            services.AddSingleton<HelpMenuPresenter>();
+            services.AddSingleton(sp =>
+            {
+                var presenter = new HelpMenuPresenter();
+                presenter.ContentRequested += sp.GetRequiredService<LessonPresenter>().Open;
+                return presenter;
+            });
+            services.AddSingleton(sp => new LessonPresenter(sp.GetRequiredService<INavigator>()));
             services.AddSingleton<AiSetupPresenter>();
             services.AddSingleton<LanGameBridge>();
             services.AddSingleton<IRemoteGameBridge>(sp => sp.GetRequiredService<LanGameBridge>());
@@ -174,6 +182,7 @@ namespace Chinese_Chess_v3.Composition
             services.AddSingletonUiModule<UIMainMenu,     UIMainMenuHandler,     UIMainMenuRenderer>();
             services.AddSingletonUiModule<UILoadGameMenu, UILoadGameMenuHandler, UILoadGameMenuRenderer>();
             services.AddSingletonUiModule<UIHelpMenu, UIHelpMenuHandler, UIHelpMenuRenderer>();
+            services.AddSingletonUiModule<UILessonPage, UILessonPageHandler, UILessonPageRenderer>();
             services.AddSingletonUiModule<UILoadSavedGameMenu, UILoadSavedGameMenuHandler, UILoadSavedGameMenuRenderer>();
             services.AddSingletonUiModule<UIEndgameMenu, UIEndgameMenuHandler, UIEndgameMenuRenderer>();
             services.AddSingletonUiModule<UIOpeningMenu, UIOpeningMenuHandler, UIOpeningMenuRenderer>();

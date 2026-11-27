@@ -3,8 +3,8 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/01
-// Update Date: 2026/10/05
-// Version: v1.1
+// Update Date: 2026/10/14
+// Version: v1.2
 /* ----- ----- ----- ----- */
 
 using Chinese_Chess_v3.Game.Application.Catalogs;
@@ -22,7 +22,7 @@ namespace Chinese_Chess_v3.Game.UI.Menus.EndgameMenu
     {
         public UIEndgameMenu() { }
 
-        /// <summary>Two lines: the name, then the difficulty stars (e.g. <c>雙車錯殺</c> / <c>★★☆☆☆</c>).</summary>
+        /// <summary>Two lines: the name, then the difficulty stars (e.g. a double-rook cross / two difficulty stars).</summary>
         protected override string ItemButtonText(EndgamePuzzle puzzle) =>
             $"{puzzle.Title}\n{DifficultyStars(puzzle.Difficulty)}";
 

@@ -1,0 +1,166 @@
+{
+  "id": "soldier",
+  "sections": [
+    {
+      "id": "before-river",
+      "headingKey": "tutorial.soldier.before-river.heading",
+      "textKey": "tutorial.soldier.before-river.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 4,
+          "x1": 6,
+          "y1": 7
+        },
+        "pieces": [
+          {
+            "id": "demo",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "demo",
+            "to": {
+              "x": 4,
+              "y": 5
+            },
+            "from": {
+              "x": 4,
+              "y": 6
+            },
+            "captionKey": "tutorial.soldier.before-river.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.soldier.before-river.caption"
+      }
+    },
+    {
+      "id": "after-river",
+      "headingKey": "tutorial.soldier.after-river.heading",
+      "textKey": "tutorial.soldier.after-river.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 2,
+          "x1": 6,
+          "y1": 5
+        },
+        "pieces": [
+          {
+            "id": "soldier",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [],
+            "legalTargets": [
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              }
+            ],
+            "captionKey": "tutorial.soldier.after-river.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "soldier",
+            "to": {
+              "x": 5,
+              "y": 4
+            },
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "captionKey": "tutorial.soldier.after-river.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.soldier.after-river.caption"
+      }
+    },
+    {
+      "id": "black-soldier",
+      "headingKey": "tutorial.soldier.black-soldier.heading",
+      "textKey": "tutorial.soldier.black-soldier.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 2,
+          "x1": 6,
+          "y1": 6
+        },
+        "pieces": [
+          {
+            "id": "soldier",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 3
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "soldier",
+            "to": {
+              "x": 4,
+              "y": 4
+            },
+            "from": {
+              "x": 4,
+              "y": 3
+            },
+            "captionKey": "tutorial.soldier.black-soldier.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "soldier",
+            "to": {
+              "x": 4,
+              "y": 5
+            },
+            "from": {
+              "x": 4,
+              "y": 4
+            },
+            "captionKey": "tutorial.soldier.black-soldier.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.soldier.black-soldier.caption"
+      }
+    }
+  ]
+}

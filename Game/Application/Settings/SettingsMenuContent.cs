@@ -4,7 +4,7 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/01
 // Update Date: 2026/10/14
-// Version: v3.2
+// Version: v3.3
 /* ----- ----- ----- ----- */
 
 using System;
@@ -20,6 +20,7 @@ using Chinese_Chess_v3.Game.Core.Families.ThreeKingdoms;
 using Chinese_Chess_v3.Game.Core.Players;
 
 using Engine.Configs;
+using Engine.Localization;
 using Engine.Timing;
 
 namespace Chinese_Chess_v3.Game.Application.Settings
@@ -435,6 +436,9 @@ namespace Chinese_Chess_v3.Game.Application.Settings
             new SettingsMenuPage(SettingsTexts.TabGame, new[]
             {
                 Section(
+                    EnumChoice(Lang.Get("settings.lesson_layout"), Enum.GetValues<LessonLayout>(),
+                        new[] { Lang.Get("settings.lesson_layout.inset_frame"), Lang.Get("settings.lesson_layout.keep_main_menu") },
+                        s => s.Lessons.Layout, (s, v) => s.Lessons.Layout = v),
                     new SettingsTextItem(SettingsTexts.PlayerName, s => s.Names.PlayerName, (s, v) => s.Names.PlayerName = v,
                         PlayerNameSettings.PlayerNameMaxLength, SettingsTexts.PlayerNamePlaceholder),
                     new SettingsTextItem(SettingsTexts.Player1Name, s => s.Names.Player1Name, (s, v) => s.Names.Player1Name = v,
@@ -467,9 +471,6 @@ namespace Chinese_Chess_v3.Game.Application.Settings
                 {
                     new SettingsToggleItem(SettingsTexts.LabelBackgrounds, s => s.Debug.LabelBackgrounds, (s, v) => s.Debug.LabelBackgrounds = v),
                     new SettingsToggleItem(SettingsTexts.LayoutOutlines, s => s.Debug.LayoutOutlines, (s, v) => s.Debug.LayoutOutlines = v),
-                    EnumChoice(SettingsTexts.MenuFrameStyle, Enum.GetValues<FrameStyleKind>(),
-                        Enum.GetValues<FrameStyleKind>().Select(SettingsTexts.FrameStyleName).ToArray(),
-                        s => s.Debug.MenuFrameStyle, (s, v) => s.Debug.MenuFrameStyle = v),
                     new SettingsToggleItem(SettingsTexts.StarEffectFrames, s => s.Debug.StarEffectFrames, (s, v) => s.Debug.StarEffectFrames = v),
                 }),
                 new SettingsMenuSection(SettingsTexts.SectionDebugPerformance, new SettingsMenuItem[]

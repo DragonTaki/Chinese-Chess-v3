@@ -3,8 +3,8 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2025/05/08
-// Update Date: 2026/10/12
-// Version: v1.7
+// Update Date: 2026/10/14
+// Version: v1.8
 /* ----- ----- ----- ----- */
 
 using System.Drawing;
@@ -27,7 +27,7 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
         private const float PointerHalfHeight = 24f;
 
         /// <summary>The colour of the main menu panel's own frame (the submenu's frame takes its button's colour).</summary>
-        private static readonly Color PanelFrameColor = Color.FromArgb(255, 170, 170, 170);
+        internal static readonly Color PanelFrameColor = Color.FromArgb(255, 170, 170, 170);
 
         public UIMainMenuRenderer() : base() { }
 
@@ -84,14 +84,20 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
             tail = null;
 
             var handler = element.Handler;
-            if (handler.CurrentSubmenu is not MainMenuOption current)
+            var current = handler.IsLessonShown ? MainMenuOption.Help : handler.CurrentSubmenu;
+            if (current is not MainMenuOption selected)
                 return false;
 
-            var button = element.ButtonOf(current);
-            if (button == null || !handler.Submenus.TryGetValue(current, out var submenu) || !submenu.IsVisible)
+            var button = element.ButtonOf(selected);
+            Engine.UI.Core.Elements.UIElement submenu;
+            if (handler.IsLessonShown)
+                submenu = handler.LessonPage;
+            else if (!handler.Submenus.TryGetValue(selected, out submenu) || !submenu.IsVisible)
+                return false;
+            if (button == null)
                 return false;
 
-            option = current;
+            option = selected;
             // The frame (not the content) starts where MenuFrameLayout puts it, so the gap between the two outlines is the same in every style
             var panel = submenu.GetCurrentAbsoluteBounds();
             float inset = FrameStyles.Of(DebugOptions.MenuFrameStyle).Inset;

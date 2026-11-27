@@ -1,0 +1,548 @@
+{
+  "id": "three-kingdoms",
+  "sections": [
+    {
+      "id": "teams",
+      "headingKey": "tutorial.three-kingdoms.teams.heading",
+      "textKey": "tutorial.three-kingdoms.teams.text",
+      "scene": {
+        "boardKind": "HalfCross",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 4
+        },
+        "pieces": [
+          {
+            "id": "Black-7",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-8",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-c1",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-c7",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-s0",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-s2",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-s4",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-s6",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-s8",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-0",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-1",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-2",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-3",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-4",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-5",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-6",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 1
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-7",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-8",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-c1",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-c7",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-s0",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-s2",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-s4",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-s6",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 3
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Red-s8",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-0",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-1",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-2",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-3",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-4",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-5",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 4
+            },
+            "faceUp": false
+          },
+          {
+            "id": "Black-6",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 4
+            },
+            "faceUp": false
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.three-kingdoms.teams.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.three-kingdoms.teams.caption"
+      }
+    },
+    {
+      "id": "turns",
+      "headingKey": "tutorial.three-kingdoms.turns.heading",
+      "textKey": "tutorial.three-kingdoms.turns.text",
+      "scene": {
+        "boardKind": "HalfCross",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 4
+        },
+        "pieces": [
+          {
+            "id": "team-a",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "team-b",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "team-c",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 4
+            },
+            "faceUp": false
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Flip",
+            "pieceId": "team-a",
+            "captionKey": "tutorial.three-kingdoms.turns.frame.1"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "team-b",
+            "captionKey": "tutorial.three-kingdoms.turns.frame.2"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "team-c",
+            "captionKey": "tutorial.three-kingdoms.turns.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.three-kingdoms.turns.caption"
+      }
+    },
+    {
+      "id": "score",
+      "headingKey": "tutorial.three-kingdoms.score.heading",
+      "textKey": "tutorial.three-kingdoms.score.text",
+      "scene": {
+        "boardKind": "HalfCross",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 4,
+          "y1": 2
+        },
+        "pieces": [
+          {
+            "id": "rook",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "target",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 0
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "rook",
+            "to": {
+              "x": 3,
+              "y": 0
+            },
+            "from": {
+              "x": 0,
+              "y": 0
+            },
+            "captureId": "target",
+            "captionKey": "tutorial.three-kingdoms.score.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.three-kingdoms.score.caption"
+      }
+    },
+    {
+      "id": "leave",
+      "headingKey": "tutorial.three-kingdoms.leave.heading",
+      "textKey": "tutorial.three-kingdoms.leave.text",
+      "scene": {
+        "boardKind": "HalfCross",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 4
+        },
+        "pieces": [
+          {
+            "id": "team-a",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "team-b",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 0
+            },
+            "faceUp": false
+          },
+          {
+            "id": "team-c",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 4
+            },
+            "faceUp": false
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Flip",
+            "pieceId": "team-a",
+            "captionKey": "tutorial.three-kingdoms.leave.frame.1"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "team-b",
+            "captionKey": "tutorial.three-kingdoms.leave.frame.2"
+          },
+          {
+            "kind": "Flip",
+            "pieceId": "team-c",
+            "captionKey": "tutorial.three-kingdoms.leave.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.three-kingdoms.leave.caption"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
     <Content Include="$(MSBuildThisFileDirectory)Assets\Font\NotoSerifCJKtc-Medium.otf" Link="Assets\Font\NotoSerifCJKtc-Medium.otf" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="$(MSBuildThisFileDirectory)Assets\Endgames\**\*.pgn" LinkBase="Assets\Endgames" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="$(MSBuildThisFileDirectory)Assets\Openings\**\*.pgn" LinkBase="Assets\Openings" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)Assets\Tutorial\**\*.json" LinkBase="Assets\Tutorial" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="$(MSBuildThisFileDirectory)Assets\Lang\*.json" LinkBase="Assets\Lang" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

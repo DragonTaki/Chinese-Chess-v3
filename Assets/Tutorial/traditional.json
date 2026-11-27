@@ -1,0 +1,821 @@
+{
+  "id": "traditional",
+  "sections": [
+    {
+      "id": "start",
+      "headingKey": "tutorial.traditional.start.heading",
+      "textKey": "tutorial.traditional.start.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "Black-0",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-1",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-2",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-3",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-4",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-5",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-6",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-7",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-8",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-c1",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 2
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-c7",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 2
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s0",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s2",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s4",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s6",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s8",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-0",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-1",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-2",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-3",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-4",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-5",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-6",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-7",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-8",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-c1",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-c7",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s0",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s2",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s4",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s6",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s8",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 6
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 4,
+                "y": 9
+              },
+              {
+                "x": 4,
+                "y": 0
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.traditional.start.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.traditional.start.caption"
+      }
+    },
+    {
+      "id": "opening",
+      "headingKey": "tutorial.traditional.opening.heading",
+      "textKey": "tutorial.traditional.opening.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 8,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "Black-0",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-1",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-2",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-3",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 3,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-4",
+            "type": "General",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-5",
+            "type": "Advisor",
+            "color": "Black",
+            "position": {
+              "x": 5,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-6",
+            "type": "Elephant",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-7",
+            "type": "Horse",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-8",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 0
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-c1",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 2
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-c7",
+            "type": "Cannon",
+            "color": "Black",
+            "position": {
+              "x": 7,
+              "y": 2
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s0",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 0,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s2",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 2,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s4",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 4,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s6",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 6,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Black-s8",
+            "type": "Soldier",
+            "color": "Black",
+            "position": {
+              "x": 8,
+              "y": 3
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-0",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-1",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-2",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-3",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 3,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-4",
+            "type": "General",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-5",
+            "type": "Advisor",
+            "color": "Red",
+            "position": {
+              "x": 5,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-6",
+            "type": "Elephant",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-7",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-8",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 9
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-c1",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-c7",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 7,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s0",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 0,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s2",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 2,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s4",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s6",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 6,
+              "y": 6
+            },
+            "faceUp": true
+          },
+          {
+            "id": "Red-s8",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 8,
+              "y": 6
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "Red-c7",
+            "to": {
+              "x": 4,
+              "y": 7
+            },
+            "from": {
+              "x": 7,
+              "y": 7
+            },
+            "captionKey": "tutorial.traditional.opening.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "Black-7",
+            "to": {
+              "x": 6,
+              "y": 2
+            },
+            "from": {
+              "x": 7,
+              "y": 0
+            },
+            "captionKey": "tutorial.traditional.opening.frame.2"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "Red-7",
+            "to": {
+              "x": 6,
+              "y": 7
+            },
+            "from": {
+              "x": 7,
+              "y": 9
+            },
+            "captionKey": "tutorial.traditional.opening.frame.3"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.traditional.opening.caption"
+      }
+    },
+    {
+      "id": "rules",
+      "headingKey": "tutorial.traditional.rules.heading",
+      "textKey": "tutorial.traditional.rules.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 5,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "horse",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 7
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [],
+            "legalTargets": [
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 9
+              }
+            ],
+            "captionKey": "tutorial.traditional.rules.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "horse",
+            "to": {
+              "x": 5,
+              "y": 5
+            },
+            "from": {
+              "x": 4,
+              "y": 7
+            },
+            "captionKey": "tutorial.traditional.rules.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.traditional.rules.caption"
+      }
+    }
+  ]
+}

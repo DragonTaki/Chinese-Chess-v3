@@ -3,8 +3,8 @@
 // Do not distribute or modify
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2026/10/04
-// Update Date: 2026/10/12
-// Version: v1.2
+// Update Date: 2026/10/14
+// Version: v1.3
 /* ----- ----- ----- ----- */
 
 namespace Chinese_Chess_v3.Game.Application.Services
@@ -21,6 +21,8 @@ namespace Chinese_Chess_v3.Game.Application.Services
         /// <summary>The game screen: the board, its sidebar and the game menu on the left.</summary>
         Game,
         /// <summary>An online room: its seats, ready marks and settings (its game is shown from there).</summary>
-        Room
+        Room,
+        /// <summary>A tutorial content page with a scripted board demonstration.</summary>
+        Lesson
     }
 }

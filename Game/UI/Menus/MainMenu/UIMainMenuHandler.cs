@@ -4,14 +4,17 @@
 // Author: DragonTaki (https://github.com/DragonTaki)
 // Create Date: 2025/05/17
 // Update Date: 2026/10/14
-// Version: v2.12
+// Version: v2.14
 /* ----- ----- ----- ----- */
 
 using System;
 using System.Collections.Generic;
 
 using Chinese_Chess_v3.Game.Application.MainMenu;
+using Chinese_Chess_v3.Game.Application.Lessons;
 using Chinese_Chess_v3.Game.Application.Settings;
+using Chinese_Chess_v3.Game.UI.Lessons;
+using Chinese_Chess_v3.Game.Configs;
 using Chinese_Chess_v3.Game.UI.Menus.EndgameMenu;
 using Chinese_Chess_v3.Game.UI.Menus.KindMenu;
 using Chinese_Chess_v3.Game.UI.Menus.LoadGameMenu;
@@ -38,6 +41,27 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
     public class UIMainMenuHandler : UIMenuHandler<UIMainMenu, UIMainMenuHandler, UIMainMenuRenderer>, IScreen
     {
         private readonly Dictionary<MainMenuOption, UIElement> _submenus = new();
+        public UILessonPage LessonPage { get; private set; }
+        public bool IsLessonShown => LessonPage != null && LessonPage.Parent == Element && LessonPage.IsVisible;
+
+        public void ShowLesson()
+        {
+            HideLesson();
+            Presenter.CloseSubmenu();
+            LessonPage ??= _factory.CreateDIElement<UILessonPage, UILessonPageHandler, UILessonPageRenderer>();
+            LessonPage.SetPageLayout(LessonLayout.KeepMainMenu);
+            LessonPage.IsVisible = true;
+            Element.AddChild(LessonPage);
+            LessonPage.Handler.OnEnter();
+        }
+
+        public void HideLesson()
+        {
+            if (!IsLessonShown) return;
+            Element.RemoveChild(LessonPage);
+            LessonPage.IsVisible = false;
+            LessonPage.Handler.OnExit();
+        }
 
         public UIMainMenuHandler() { }
 
@@ -53,6 +77,7 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
                 _submenus[option] = CreateSubMenu(() => CreateSubmenuElement(factory, option));
 
             var presenter = Presenter;
+            factory.ServiceProvider.GetRequiredService<LessonPresenter>().BackRequested += ReturnToHelp;
             presenter.SubmenuOpened += ShowSubmenu;
             presenter.SubmenuClosed += HideSubmenu;
             presenter.SinglePlayerSetupRequested += kind => ((UIKindMenu)_submenus[MainMenuOption.SinglePlayer]).ShowSinglePlayerSetup(kind);
@@ -122,6 +147,7 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
         /// <summary>Shows <paramref name="option"/>'s submenu (<see cref="MainMenuPresenter.SubmenuOpened"/>).</summary>
         private void ShowSubmenu(MainMenuOption option)
         {
+            HideLesson();
             var submenu = _submenus[option];
             submenu.IsVisible = true;
             Element.AddChild(submenu);
@@ -150,9 +176,21 @@ namespace Chinese_Chess_v3.Game.UI.Menus.MainMenu
         public MainMenuOption? CurrentSubmenu => Presenter.CurrentSubmenu;
 
 
+        private void ReturnToHelp(HelpMenuTab tab)
+        {
+            HideLesson();
+            if (Presenter.CurrentSubmenu != MainMenuOption.Help)
+                Presenter.Select(MainMenuOption.Help);
+            ((UIHelpMenu)_submenus[MainMenuOption.Help]).Handler.Presenter.SelectTab((int)tab);
+        }
+
         public void OnEnter() => Presenter.Shown();
 
         /// <summary>Leaving the main menu: closes the open submenu and forgets it (<see cref="MainMenuPresenter.CloseSubmenu"/>).</summary>
-        public void OnExit() => Presenter.CloseSubmenu();
+        public void OnExit()
+        {
+            HideLesson();
+            Presenter.CloseSubmenu();
+        }
     }
 }

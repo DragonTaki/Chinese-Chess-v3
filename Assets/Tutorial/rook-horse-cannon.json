@@ -1,0 +1,269 @@
+{
+  "id": "rook-horse-cannon",
+  "sections": [
+    {
+      "id": "rook",
+      "headingKey": "tutorial.rook-horse-cannon.rook.heading",
+      "textKey": "tutorial.rook-horse-cannon.rook.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 2,
+          "x1": 4,
+          "y1": 8
+        },
+        "pieces": [
+          {
+            "id": "demo",
+            "type": "Chariot",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 7
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Move",
+            "pieceId": "demo",
+            "to": {
+              "x": 1,
+              "y": 3
+            },
+            "from": {
+              "x": 1,
+              "y": 7
+            },
+            "captionKey": "tutorial.rook-horse-cannon.rook.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.rook-horse-cannon.rook.caption"
+      }
+    },
+    {
+      "id": "horse",
+      "headingKey": "tutorial.rook-horse-cannon.horse.heading",
+      "textKey": "tutorial.rook-horse-cannon.horse.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 5,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "horse",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 7
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [],
+            "legalTargets": [
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 9
+              },
+              {
+                "x": 5,
+                "y": 9
+              }
+            ],
+            "captionKey": "tutorial.rook-horse-cannon.horse.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "horse",
+            "to": {
+              "x": 5,
+              "y": 5
+            },
+            "from": {
+              "x": 4,
+              "y": 7
+            },
+            "captionKey": "tutorial.rook-horse-cannon.horse.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.rook-horse-cannon.horse.caption"
+      }
+    },
+    {
+      "id": "blocked-leg",
+      "headingKey": "tutorial.rook-horse-cannon.blocked-leg.heading",
+      "textKey": "tutorial.rook-horse-cannon.blocked-leg.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 2,
+          "y0": 5,
+          "x1": 6,
+          "y1": 9
+        },
+        "pieces": [
+          {
+            "id": "horse",
+            "type": "Horse",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "blocker",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              }
+            ],
+            "legalTargets": [],
+            "captionKey": "tutorial.rook-horse-cannon.blocked-leg.frame.1"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.rook-horse-cannon.blocked-leg.caption"
+      }
+    },
+    {
+      "id": "cannon",
+      "headingKey": "tutorial.rook-horse-cannon.cannon.heading",
+      "textKey": "tutorial.rook-horse-cannon.cannon.text",
+      "scene": {
+        "boardKind": "Full",
+        "region": {
+          "x0": 0,
+          "y0": 1,
+          "x1": 3,
+          "y1": 8
+        },
+        "pieces": [
+          {
+            "id": "cannon",
+            "type": "Cannon",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 7
+            },
+            "faceUp": true
+          },
+          {
+            "id": "screen",
+            "type": "Soldier",
+            "color": "Red",
+            "position": {
+              "x": 1,
+              "y": 5
+            },
+            "faceUp": true
+          },
+          {
+            "id": "target",
+            "type": "Chariot",
+            "color": "Black",
+            "position": {
+              "x": 1,
+              "y": 2
+            },
+            "faceUp": true
+          }
+        ],
+        "frames": [
+          {
+            "kind": "Highlight",
+            "highlights": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ],
+            "legalTargets": [
+              {
+                "x": 1,
+                "y": 2
+              }
+            ],
+            "captionKey": "tutorial.rook-horse-cannon.cannon.frame.1"
+          },
+          {
+            "kind": "Move",
+            "pieceId": "cannon",
+            "to": {
+              "x": 1,
+              "y": 2
+            },
+            "from": {
+              "x": 1,
+              "y": 7
+            },
+            "captureId": "target",
+            "captionKey": "tutorial.rook-horse-cannon.cannon.frame.2"
+          }
+        ],
+        "frameInterval": 1.8,
+        "captionKey": "tutorial.rook-horse-cannon.cannon.caption"
+      }
+    }
+  ]
+}
